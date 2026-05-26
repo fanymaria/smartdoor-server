@@ -62,6 +62,7 @@ router.get(
     loginRequired,
     allowedRole("ADMIN", "OPERATOR"),
     cardIsExist,
+    isUserCard,
     card.detail
 );
 router.post(

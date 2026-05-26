@@ -137,7 +137,7 @@ exports.list = async (req, res) => {
             select: { username: true, role: { select: { name: true } } },
         });
 
-        if (roleName === "ADMIN") {
+        if (roleName === "ADMIN" || roleName === "ADMIN TEKNIS" || roleName === "OPERATOR") {
             if (search) {
                 if (!cursor) {
                     roomList = await prisma.room.findMany({

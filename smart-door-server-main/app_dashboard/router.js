@@ -182,5 +182,12 @@ router.get(
     dashboard.gatewaySpotDetail
 );
 
+router.get(
+    "/face-access/pair/:faceId",
+    loginRequired,
+    allowedRole("ADMIN", "OPERATOR"),
+    accountIsVerified,
+    dashboard.facePairingToDashboard
+);
 
 module.exports = router;

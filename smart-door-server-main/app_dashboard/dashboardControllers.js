@@ -124,6 +124,7 @@ exports.cardDetail = async (req, res) => {
                 "/js/cardDetailsEditAccessable.js",
             ],
             id: cardNumber,
+            layout: await layoutHandler(getUser(req))
         };
 
         res.render("cardDetails", data);
@@ -440,13 +441,15 @@ exports.buildingDetail = async (req, res) => {
     res.render("buildingDetail", data);
 };
 
+// SEBELUMNYA: tidak ada parameter layout
 exports.gatewayDeviceList = async (req, res) => {
     const data = {
         gatewayDevice: "bg-neutral-4",
         styles: ["/style/api.css", "/style/buildingList.css"],
         scripts: ["/js/gatewayDeviceList.js"],
+        layout: await layoutHandler(getUser(req)), // <--- TAMBAHKAN BARIS INI
     };
-    res.render("gatewayDeviceList.handlebars", data);
+    res.render("gatewayDeviceList.handlebars", data); 
 };
 
 exports.gatewaySpotList = async (req, res) => {
@@ -454,6 +457,7 @@ exports.gatewaySpotList = async (req, res) => {
         gatewaySpot: "bg-neutral-4",
         styles: ["/style/api.css", "/style/buildingList.css"],
         scripts: ["/js/gatewaySpotList.js"],
+        layout: await layoutHandler(getUser(req)), // <--- TAMBAHKAN BARIS INI
     };
     res.render("gatewaySpotList.handlebars", data);
 };
@@ -473,6 +477,7 @@ exports.gatewaySpotLinkToDevice = async (req, res) => {
             "https://code.jquery.com/ui/1.13.1/jquery-ui.js",
             "/js/gatewaySpotLinking.js",
         ],
+        layout: await layoutHandler(getUser(req)), // <--- TAMBAHKAN BARIS INI
     };
     res.render("gatewaySpotLinking", data);
 };
@@ -494,6 +499,7 @@ exports.gatewaySpotDetail = async (req, res) => {
             "/js/gatewaySpotDetail.js",
         ],
         id,
+        layout: await layoutHandler(getUser(req)), // <--- TAMBAHKAN BARIS INI
     };
     res.render("gatewaySpotEdit", data);
 };
@@ -507,4 +513,33 @@ exports.faceAccess = async (req, res) => {
     };
 
     res.render("faceAccess", data);
+};
+
+// ==========================================
+// RUTE BARU UNTUK PAIR FACE
+// ==========================================
+exports.facePairingToDashboard = async (req, res) => {
+    // Menangkap ID Face dari URL (misalnya dari /dashboard/face-access/pair/:faceId)
+    const faceId = req.params.faceId;
+
+    const data = {
+        // 'faceAccess' agar menu sidebar Face Access tetap menyala biru
+        faceAccess: "bg-neutral-4", 
+        styles: [
+            "/style/pairUser.css",
+            "https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css",
+        ],
+        scripts: [
+            "https://code.jquery.com/jquery-3.6.0.js",
+            "https://code.jquery.com/ui/1.13.1/jquery-ui.js",
+            // Nanti kita akan buat file JS ini jika diperlukan
+            // "/js/pairFace.js", 
+        ],
+        faceId: faceId, // Mengirimkan faceId ke file handlebars
+        layout: await layoutHandler(getUser(req)), // Menjaga agar navbar tetap muncul
+    };
+    
+    // Pastikan nama ini sesuai dengan nama file .handlebars yang baru Anda buat (tanpa ekstensi)
+    // Jika file Anda bernama 'face-access-pair.handlebars', ganti menjadi 'face-access-pair'
+    res.render("pairface", data); 
 };

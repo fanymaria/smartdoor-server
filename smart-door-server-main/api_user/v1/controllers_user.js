@@ -129,8 +129,30 @@ exports.register = async (req, res) => {
     }
 };
 
-module.exports.logout = (req, res) => {
+// KODE BARU (Ubah menjadi asynchronous):
+module.exports.logout = async (req, res) => {
+    try {
+        const userId = getUser(req);
+
+        // Jika ada user ID dari token yang dikirim, update waktu ganti password-nya
+        // Ini akan membatalkan semua JWT yang di-generate sebelum detik ini (Session Revocation)
+        if (userId) {
+            await prisma.user.update({
+                where: { id: userId },
+                data: {
+                    // Update field ini ke waktu saat ini
+                    passwordUpdatedAt: new Date()
+                }
+            });
+        }
+    } catch (error) {
+        console.error("Gagal melakukan token revocation saat logout:", error);
+    }
+
+    // Tetap hapus cookie di browser
     res.cookie("jwt", "", { maxAge: 1 });
+    
+    // Alihkan pengguna ke halaman login
     res.redirect("/auth/login");
 };
 

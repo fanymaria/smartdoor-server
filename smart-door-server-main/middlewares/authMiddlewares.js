@@ -99,7 +99,7 @@ const allowedRole = (...roles) => {
             return resError({
                 res,
                 title: `${user.role.name} not allow to perform this action`,
-                code: 401,
+                code: 403, // PERBAIKI DARI 401 MENJADI 403 (Forbidden)
             });
 
         if (roles.includes(user.role.name)) return next();

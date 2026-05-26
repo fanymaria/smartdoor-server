@@ -68,9 +68,21 @@ const cardNotPair = async (req, res, next) => {
 const isUserCard = async (req, res, next) => {
     const cardNumber =
         req.body.cardNumber || req.params.cardNumber || req.query.cardNumber;
+    const userId = getUser(req); // ID user dari token JWT
 
-    const userId = getUser(req);
     try {
+        // 1. Ambil data user untuk mengetahui ROLE-nya
+        const currentUser = await prisma.user.findUnique({
+            where: { id: userId },
+            include: { role: true },
+        });
+
+        // 2. Bypass/Pengecualian: ADMIN dan OPERATOR boleh melihat semua kartu
+        if (currentUser.role.name === "ADMIN" || currentUser.role.name === "OPERATOR") {
+            return next();
+        }
+
+        // 3. Logika untuk User Biasa: Pastikan kartu benar-benar miliknya
         const card = await prisma.card.findUnique({
             where: {
                 card_number: cardNumber.replaceAll(" ", ""),
@@ -80,12 +92,19 @@ const isUserCard = async (req, res, next) => {
             },
         });
 
-        if (card.userId !== userId) throw "This is not your card";
+        if (!card) throw "Card not found";
+        
+        // Cek apakah userId di kartu cocok dengan userId yang login
+        if (card.userId !== userId) {
+            throw "This is not your card";
+        }
+
         return next();
     } catch (error) {
         return resError({
             res,
             title: "You can't perform this action",
+            code: 403, // Gunakan 403 Forbidden untuk akses tidak sah
             errors: error,
         });
     }

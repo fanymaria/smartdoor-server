@@ -73,6 +73,12 @@ class RabbitConnection {
                 bindingKey,
                 Buffer.from(JSON.stringify(payload))
             );
+            if (!this.channel) {
+                await this.createConnection();
+            }
+            if (!this.channel) {
+                throw new Error("RabbitMQ channel not initialized");
+            }
             console.log(
                 ` [x]: "${message}" has been send to "${bindingKey}" key`
             );

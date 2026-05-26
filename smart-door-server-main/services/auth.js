@@ -4,11 +4,11 @@ const saltRounds = 10;
 
 /**  Createing max age of a token, changeable from .env */
 const expTime = () => {
-    const maxAge = Number(process.env.MAX_AGE) || 3 * 24 * 60 * 60; // 3 days
+    const maxAge = Number(process.env.MAX_AGE) || 8 * 60 * 60; // 8 jam
     return maxAge;
 };
 
-/** Creating jwt token, the default expired date is 3 days*/
+/** Creating jwt token, the default expired date is 8 hours*/
 const createJwtToken = (data, exp = expTime()) => {
     return jwt.sign(data, process.env.SECRET, {
         expiresIn: exp,
@@ -47,11 +47,13 @@ const setCookie = ({
     res,
     title,
     data,
-    secure = true,
+    secure = process.env.NODE_ENV === "production", // Akan bernilai true jika di-hosting/HTTPS
     exp = expTime() * 1000,
 }) => {
     res.cookie(title, data, {
-        httpOnly: secure,
+        httpOnly: true, // WAJIB TRUE: Mencegah serangan XSS mencuri cookie lewat JavaScript
+        secure: secure, // WAJIB TRUE di HTTPS: Mencegah cookie dikirim lewat HTTP biasa (intercept)
+        sameSite: "strict", // WAJIB ADA: Mencegah serangan CSRF (Sesuai temuan OWASP ZAP)
         maxAge: exp,
     });
 };

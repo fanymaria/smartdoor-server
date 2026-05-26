@@ -1,5 +1,11 @@
-<h3 class="fw-bolder text-neutral-2 mt-3">Welcome!</h3>
-<p class="fw-bold text-neutral-2">This is your card list</p>
+<h3 class="fw-bolder text-neutral-2 mb-1">Welcome!</h3>
+<p class="text-neutral-2 mb-4 fw-bold">
+    {{#if pageTitle}}
+        {{pageTitle}}
+    {{else}}
+        This is your card list
+    {{/if}}
+</p>
 
 <form class="serach--form row mt-5">
     <div class="search--form-username col-md-12">

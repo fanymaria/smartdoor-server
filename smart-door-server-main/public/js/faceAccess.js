@@ -72,17 +72,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.deleteHandler = deleteHandler;
 
-    const toggleFaceHandler = (faceId) => {
-        showToast({
-            theme: "success",
-            title: "Success update face",
-            desc: `${faceId} status changed dummy`,
-        });
+    const toggleFaceHandler = (faceId, currentStatus) => {
+        // TAMBAHKAN BARIS INI UNTUK TESTING
+        console.log("Tombol diklik! Face ID:", faceId, "Status:", currentStatus);
+
+        if (currentStatus === "UNPAIR") {
+            window.location.href = `/dashboard/face-access/pair/${faceId}`;
+        } else {
+            showToast({
+                theme: "success",
+                title: "Success Unpair",
+                desc: `${faceId} has been successfully unpaired.`,
+            });
+        }
     };
 
     window.toggleFaceHandler = toggleFaceHandler;
 
     const faceTemplate = (data) => {
+        // Logika untuk menentukan isi Kolom Action berdasarkan status PAIR/UNPAIR
+        const actionContent = data.status === "PAIR" 
+            ? `
+                <div class="table-data d-flex justify-content-center">
+                    <p class="hover-tool" data-hover="Delete Face"
+                        onclick="deleteHandler('${data.face_id}')">
+                        <img src="/image/icon_delete.svg" alt="Delete" class="image pointer me-2">
+                    </p>
+                    <a class="hover-tool"
+                        data-hover="Detail Face"
+                        href="/dashboard/face-access/detail/${data.face_id}">
+                        <img src="/image/icon_info.svg" alt="Info" class="image pointer">
+                    </a>
+                </div>
+              `
+            : `
+                <div class="table-data d-flex justify-content-center">
+                    <a href="#" class="text-danger fw-normal text-decoration-none pointer" 
+                       onclick="deleteHandler('${data.face_id}')">
+                        Delete
+                    </a>
+                </div>
+              `;
+
+        // Logika untuk menentukan teks di kolom ujung kanan (Pair/Unpair)
+        const pairStatusContent = data.status === "PAIR"
+            ? `Unpair`
+            : `Pair to User`;
+
+        // Logika untuk warna teks kolom ujung kanan (Biru untuk Pair to User, hijau/abu-abu bawaan untuk Unpair)
+        const pairStatusClass = data.status === "PAIR"
+            ? `text-blue-3` // Kelas warna untuk teks "Unpair" di gambar 2
+            : `text-primary`; // Kelas warna biru untuk teks "Pair to User" di gambar 1
+
         return `
             <div class="table-row d-flex py-2 py-md-2 justify-content-between px-3 card--list-item align-items-center"
                 id="action-${data.face_id}" data-id="${data.id}">
@@ -96,22 +137,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${formatDate(data.createdAt)} WIB
                 </p>
 
-                <div class="table-data d-flex justify-content-center">
-                    <p class="hover-tool" data-hover="Delete Face"
-                        onclick="deleteHandler('${data.face_id}')">
-                        <img src="/image/icon_delete.svg" alt="Delete" class="image pointer me-2">
-                    </p>
+                ${actionContent}
 
-                    <a class="hover-tool"
-                        data-hover="Detail Face"
-                        href="/dashboard/face-access/detail/${data.face_id}">
-                        <img src="/image/icon_info.svg" alt="Info" class="image pointer">
-                    </a>
-                </div>
-
-                <p class="table-data pointer text-blue-3 text-center"
-                    onclick="toggleFaceHandler('${data.face_id}')">
-                    ${data.status === "PAIR" ? "Disable" : "Enable"}
+                <p class="table-data pointer text-center ${pairStatusClass}"
+                    onclick="toggleFaceHandler('${data.face_id}', '${data.status}')">
+                    ${pairStatusContent}
                 </p>
             </div>
         `;

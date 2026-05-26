@@ -60,10 +60,14 @@ io.on("connection", (socket) => {
     });
 });
 
-// https.listen(PORT, () => {
-//     console.log(`🤘 SERVER RUNNING IN PORT ${PORT}`);
-// });
-RabbitConnection.createConnection();
-http.listen(PORT, () => {
-    console.log(`🤘 SERVER RUNNING IN PORT ${PORT}`);
+const startServer = async () => {
+    await RabbitConnection.createConnection();
+    http.listen(PORT, () => {
+        console.log(`🤘 SERVER RUNNING IN PORT ${PORT}`);
+    });
+};
+
+startServer().catch((error) => {
+    console.error("Failed to connect to RabbitMQ", error);
+    process.exit(1);
 });
