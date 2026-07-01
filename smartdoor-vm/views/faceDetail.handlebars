@@ -1,0 +1,103 @@
+<h3 class="fw-bolder text-neutral-2">Face Detail</h3>
+
+<div class="mt-5 row">
+    <div class="col-8">
+        <div class="mb-3 row align-items-center">
+            <label class="col-3 fw-bold text-neutral-2">Username</label>
+            <div class="col-9">
+                <input class="form-control rounded-13" value="evan">
+            </div>
+        </div>
+
+        <div class="mb-3 row align-items-center">
+            <label class="col-3 fw-bold text-neutral-2">Face ID</label>
+            <div class="col-9">
+                <input class="form-control rounded-13" value="{{faceId}}" readonly>
+            </div>
+        </div>
+
+        <div class="mb-3 row align-items-center">
+            <label class="col-3 fw-bold text-neutral-2">Face Name</label>
+            <div class="col-9">
+                <input class="form-control rounded-13" value="Face Evan">
+            </div>
+        </div>
+
+        <div class="mb-3 row align-items-center">
+            <label class="col-3 fw-bold text-neutral-2">Face Type</label>
+            <div class="col-9">
+                <input class="form-control rounded-13" value="Face Recognition" readonly>
+            </div>
+        </div>
+
+        <div class="mb-3 row align-items-center">
+            <label class="col-3 fw-bold text-neutral-2">Two Step Authentication</label>
+            <div class="col-9 d-flex justify-content-end">
+                <label class="switch">
+                    <input type="checkbox" id="twoStepAuth">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="mb-3 row align-items-center">
+            <label class="col-3 fw-bold text-neutral-2">Disable Face</label>
+            <div class="col-9 d-flex justify-content-end">
+                <label class="switch">
+                    <input type="checkbox" id="disableFace">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn bg-blue-1 text-blue-4 rounded-13 px-3" id="saveFaceBtn">
+                Save Change
+            </button>
+        </div>
+    </div>
+
+    <div class="col-4 d-flex justify-content-center">
+        <div class="face-preview-card bg-neutral-7 shadow-c-1 rounded-13 p-3 text-center">
+            <img src="/image/illustration-user.png" class="face-detail-photo mb-3" alt="Face Preview">
+            <h5 class="fw-bold text-blue-4 mb-1">Face Evan</h5>
+            <p class="text-neutral-2 mb-0">Registered Face Preview</p>
+        </div>
+    </div>
+</div>
+
+<h3 class="fw-bolder text-neutral-2 mt-5 mb-3">Available Room Access</h3>
+
+<div class="api-list mt-3">
+    <div class="table-header d-flex justify-content-between bg-neutral-7 py-2 rounded-13 mb-3 px-3">
+        <p class="table-data fw-bold text-center text-neutral-2">Room</p>
+        <p class="table-data fw-bold text-center text-neutral-2">Action</p>
+    </div>
+
+    <div class="table-content bg-neutral-7 rounded-13 shadow" id="face-room-container">
+        <!-- dummy room from JS -->
+    </div>
+</div>
+
+<p class="text-center mt-4 pointer py-2 rounded-13 bg-neutral-6 mb-5" id="show-more-room">
+    Show More
+</p>
+
+<h3 class="fw-bolder text-neutral-2 mt-5 mb-3">Face Log History</h3>
+
+<div class="api-list mt-3">
+    <div class="table-header d-flex justify-content-between bg-neutral-7 py-2 rounded-13 mb-3 px-3">
+        <p class="table-data fw-bold text-center text-neutral-2">Date</p>
+        <p class="table-data fw-bold text-center text-neutral-2">Room</p>
+        <p class="table-data fw-bold text-center text-neutral-2">Result</p>
+        <p class="table-data fw-bold text-center text-neutral-2">Confidence</p>
+    </div>
+
+    <div class="table-content bg-neutral-7 rounded-13 shadow" id="face-log-container">
+        <!-- dummy log from JS -->
+    </div>
+</div>
+
+<p class="text-center mt-4 pointer py-2 rounded-13 bg-neutral-6 mb-5" id="show-more-log">
+    Show More
+</p>
